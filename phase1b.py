@@ -83,12 +83,12 @@ def average_mean_temp_by_year(data, date_col_index, mean_temp_col_index):
 
 
 # -------------------------------------------------------------
-# 4. SORT JANUARY 2009 BY RAINFALL (DESCENDING) USING BUBBLE SORT
+# 4. SORT JANUARY 2009 BY RAINFALL (DESCENDING) USING PYTHON SORT
 # -------------------------------------------------------------
 def sort_january_2009_by_rainfall(data, date_col_index, rainfall_col_index):
     """
     Extract all rows where month is January 2009,
-    then bubble sort them by rainfall descending.
+    then sort them by rainfall descending using Python's sort function.
     Returns a sorted 1D list of rows.
     """
     january_2009 = []
@@ -97,27 +97,15 @@ def sort_january_2009_by_rainfall(data, date_col_index, rainfall_col_index):
         if date.startswith("2009-01"):
             january_2009.append(row)
     
-    # Bubble sort by rainfall (descending)
-    n = len(january_2009)
-    for i in range(n):
-        for j in range(0, n - i - 1):
-            rainfall_j = january_2009[j][rainfall_col_index]
-            rainfall_j_plus_1 = january_2009[j + 1][rainfall_col_index]
-            
-            # Handle "na" values
-            if rainfall_j == "na":
-                rainfall_j = -1
-            else:
-                rainfall_j = float(rainfall_j)
-            
-            if rainfall_j_plus_1 == "na":
-                rainfall_j_plus_1 = -1
-            else:
-                rainfall_j_plus_1 = float(rainfall_j_plus_1)
-            
-            # Swap if current is less than next (descending order)
-            if rainfall_j < rainfall_j_plus_1:
-                january_2009[j], january_2009[j + 1] = january_2009[j + 1], january_2009[j]
+    # Helper function to convert rainfall to float for sorting
+    def get_rainfall_value(row):
+        rainfall = row[rainfall_col_index]
+        if rainfall == "na" or rainfall == "":
+            return -1
+        return float(rainfall)
+    
+    # Sort by rainfall (descending) using Python's sort function
+    january_2009.sort(key=get_rainfall_value, reverse=True)
     
     return january_2009
 
